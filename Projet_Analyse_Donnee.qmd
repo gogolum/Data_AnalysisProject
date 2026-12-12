@@ -1,0 +1,62 @@
+---
+title: "Analyse de Données Projet"
+format: html
+editor: visual
+---
+
+On importe les données, puis on formate la table en fonction de la nature qualitative ou quantitative des variables
+
+```{r}
+
+
+library(corrplot)
+library(ggplot2)
+library(gridExtra)
+library(forcats)
+library(reshape2)
+library(BioStatR)
+
+data <- read.table("Data-Projet-3MIC-2627.txt",header=TRUE)
+
+#On nomme les modalités des variables qualitatives
+data$Gender <- factor(data$Gender,labels=c("femme","homme"))
+data$Physical_Activity_Level <- factor(data$Physical_Activity_Level,labels=c("debutant","exdebutant","interm", "expert"))
+data$Heart_Disease_Risk <- factor(data$Heart_Disease_Risk, labels=c("Low", "High"))
+data$Family_History <- factor(data$Family_History, labels=c("No", "Yes"))
+
+#On crée une table auxiliaire ne contentant que les variables quantitatives
+data_q <- data[-c(2, 10, 11, 12)]
+head(data)
+```
+
+Ainsi la table de données se présente ainsi :
+
+Nous remarquons la présence de plusieurs types de variable concernant les individus :
+
+- Des variables quantitatives, (age, taille, BMI, taux de cholestérol,...)
+
+```{r}
+summary(data[-c(2, 10, 11, 12)])
+```
+
+Une variable qualitatives ordinales, ici le niveau sportif du patient
+
+```{r}
+summary(data[10])
+```
+
+Et enfin les variables qualitatives nominales permettant de regrouper les patients selon des critères particuliers (sexe, historique familiale, risque de maladie cardiaque)
+
+```{r}
+summary(data[c(2,11,12)])
+```
+
+## I. Analyse Unidimensionnelle
+
+```{r}
+data_aux <- melt(data_q)
+ggplot(data_aux,aes(x=variable,y=value))+
+  geom_boxplot()
+```
+
+On voit bien ici qu'il n'est pas pertinent d'étudier chaque variables en même temps car les échelles ne sont pas équivalentes.
