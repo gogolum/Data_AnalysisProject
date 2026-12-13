@@ -63,22 +63,28 @@ On voit bien ici qu'il n'est pas pertinent d'étudier chaque variables en même 
 
 ## II. Analyse Bidimensionelle
 
-Variances :
+On commence tout d'abord par calculer le tableau des corrélations entre les variables quantitatives :
 
 ```{r}
 tab = cor(data_q)
 corrplot(tab, method ="ellipse")
 ```
 
+On remarque que certaines variables présentent des corrélations positives et négatives très fortes entre elles, notamment l'âge avec Systolic_BP, Diastolic_BP et Cholesterol_LDL.
+
+On représente l'âge en fonction de ces trois premières variables :
+
 ```{r}
 gEx <- ggplot(data=data)
 ggplot(data=data)+
   geom_point(aes(x=Age,y=Systolic_BP,color=Heart_Disease_Risk))
 ggplot(data=data)+
-  geom_point(aes(x=BMI,y=Fasting_Blood_Sugar,color=Heart_Disease_Risk))
+  geom_point(aes(x=Age,y=Diastolic_BP ,color=Heart_Disease_Risk))
 ggplot(data=data)+
-  geom_point(aes(x=Diastolic_BP,y=Systolic_BP,color=Heart_Disease_Risk))
+  geom_point(aes(x=Age,y=Cholesterol_LDL,color=Heart_Disease_Risk))
 ```
+
+On représente les boxplots de certaines variables quantitatives en fonction de nos variables qualitatives :
 
 ```{r}
 ggplot(data,aes(x=Gender,y=BMI))+
