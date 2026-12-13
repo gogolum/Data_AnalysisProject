@@ -104,9 +104,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>On importe les données</p>
+<p>On importe les données, puis on formate la table en fonction de la nature qualitative ou quantitative des variables</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"Data-Projet-3MIC-2627.txt"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>corrplot 0.95 loaded</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gridExtra)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioStatR)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"Data-Projet-3MIC-2627.txt"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#On nomme les modalités des variables qualitatives</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>Gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>Gender,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"femme"</span>,<span class="st">"homme"</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>Physical_Activity_Level <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>Physical_Activity_Level,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"debutant"</span>,<span class="st">"exdebutant"</span>,<span class="st">"interm"</span>, <span class="st">"expert"</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>Heart_Disease_Risk <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>Heart_Disease_Risk, <span class="at">labels=</span><span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>Family_History <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>Family_History, <span class="at">labels=</span><span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#On crée une table auxiliaire ne contentant que les variables quantitatives</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>data_q <span class="ot">&lt;-</span> data[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>)]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Age Gender Height_cm  BMI Systolic_BP Diastolic_BP Cholesterol_LDL
+1  73  femme     158.2 25.0         149           98             166
+2  49  femme     162.2 32.1         141           91             149
+3  47  femme     158.5 22.0         119           80             138
+4  42  homme     175.3 29.4         133           93             138
+5  51  femme     158.9 20.7         113           74             119
+6  37  femme     164.8 28.4         126           79             124
+  Cholesterol_HDL Fasting_Blood_Sugar Physical_Activity_Level Family_History
+1              46                 103                  interm             No
+2              38                 122                  interm             No
+3              48                  86              exdebutant             No
+4              36                  98                  expert            Yes
+5              52                  81                debutant             No
+6              43                 106              exdebutant             No
+  Heart_Disease_Risk
+1                Low
+2                Low
+3                Low
+4                Low
+5                Low
+6                Low</code></pre>
+</div>
 </div>
 <p>Ainsi la table de données se présente ainsi :</p>
 <p>Nous remarquons la présence de plusieurs types de variable concernant les individus :</p>
@@ -114,7 +157,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Des variables quantitatives, (age, taille, BMI, taux de cholestérol,…)</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Age          Height_cm          BMI         Systolic_BP   
  Min.   :25.00   Min.   :139.8   Min.   :17.70   Min.   :108.0  
@@ -132,53 +175,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  Max.   :116.00   Max.   :192.0   Max.   :61      Max.   :149.00     </code></pre>
 </div>
 </div>
-<p>Des variable qualitatives ordinales (niveau sportif,</p>
+<p>Une variable qualitatives ordinales, ici le niveau sportif du patient</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data[<span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      Age            Gender         Height_cm          BMI       
- Min.   :25.00   Min.   :0.0000   Min.   :139.8   Min.   :17.70  
- 1st Qu.:45.00   1st Qu.:0.0000   1st Qu.:160.1   1st Qu.:24.80  
- Median :52.00   Median :1.0000   Median :165.8   Median :27.10  
- Mean   :53.96   Mean   :0.5284   Mean   :166.2   Mean   :27.68  
- 3rd Qu.:63.00   3rd Qu.:1.0000   3rd Qu.:172.3   3rd Qu.:30.20  
- Max.   :85.00   Max.   :1.0000   Max.   :192.5   Max.   :42.20  
-  Systolic_BP     Diastolic_BP    Cholesterol_LDL Cholesterol_HDL
- Min.   :108.0   Min.   : 66.00   Min.   : 97.0   Min.   :25     
- 1st Qu.:127.0   1st Qu.: 85.00   1st Qu.:129.0   1st Qu.:39     
- Median :135.0   Median : 90.00   Median :139.0   Median :43     
- Mean   :135.5   Mean   : 90.82   Mean   :140.2   Mean   :43     
- 3rd Qu.:144.0   3rd Qu.: 97.00   3rd Qu.:152.0   3rd Qu.:47     
- Max.   :165.0   Max.   :116.00   Max.   :192.0   Max.   :61     
- Fasting_Blood_Sugar Physical_Activity_Level Family_History  Heart_Disease_Risk
- Min.   : 63.00      Min.   :0.00            Min.   :0.000   Min.   :0.0000    
- 1st Qu.: 91.00      1st Qu.:1.00            1st Qu.:0.000   1st Qu.:0.0000    
- Median : 99.00      Median :1.00            Median :0.000   Median :0.0000    
- Mean   : 99.98      Mean   :1.29            Mean   :0.154   Mean   :0.4732    
- 3rd Qu.:108.00      3rd Qu.:2.00            3rd Qu.:0.000   3rd Qu.:1.0000    
- Max.   :149.00      Max.   :3.00            Max.   :1.000   Max.   :1.0000    </code></pre>
+<pre><code> Physical_Activity_Level
+ debutant  : 522        
+ exdebutant:1034        
+ interm    : 765        
+ expert    : 251        </code></pre>
+</div>
+</div>
+<p>Et enfin les variables qualitatives nominales permettant de regrouper les patients selon des critères particuliers (sexe, historique familiale, risque de maladie cardiaque)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data[<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">11</span>,<span class="dv">12</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Gender     Family_History Heart_Disease_Risk
+ femme:1213   No :2176       Low :1355         
+ homme:1359   Yes: 396       High:1217         </code></pre>
 </div>
 </div>
 <section id="i.-analyse-unidimensionnelle" class="level2">
 <h2 class="anchored" data-anchor-id="i.-analyse-unidimensionnelle">I. Analyse Unidimensionnelle</h2>
-<p>Quarto enles you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>data_aux <span class="ot">&lt;-</span> <span class="fu">melt</span>(data_q)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>No id variables; using all as measure variables</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data_aux,<span class="fu">aes</span>(<span class="at">x=</span>variable,<span class="at">y=</span>value))<span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Projet_Analyse_Donnee_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>On voit bien ici qu’il n’est pas pertinent d’étudier chaque variables en même temps car les échelles ne sont pas équivalentes.</p>
 </section>
-<section id="running-code" class="level2">
-<h2 class="anchored" data-anchor-id="running-code">Running Code</h2>
-<p>When you click the <strong>Render</strong> button a document will be generated that includes both content and the output of embedded code. You can embed code like this:</p>
+<section id="ii.-analyse-bidimensionelle" class="level2">
+<h2 class="anchored" data-anchor-id="ii.-analyse-bidimensionelle">II. Analyse Bidimensionelle</h2>
+<p>Variances :</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">=</span> <span class="fu">cor</span>(data_q)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(tab, <span class="at">method =</span><span class="st">"ellipse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Projet_Analyse_Donnee_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
 </div>
-<p>You can add options to executable code like this</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
 </div>
-</div>
-<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
 </section>
 
 </main>

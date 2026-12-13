@@ -60,3 +60,35 @@ ggplot(data_aux,aes(x=variable,y=value))+
 ```
 
 On voit bien ici qu'il n'est pas pertinent d'étudier chaque variables en même temps car les échelles ne sont pas équivalentes.
+
+## II. Analyse Bidimensionelle
+
+Variances :
+
+```{r}
+tab = cor(data_q)
+corrplot(tab, method ="ellipse")
+```
+
+```{r}
+gEx <- ggplot(data=data)
+ggplot(data=data)+
+  geom_point(aes(x=Age,y=Systolic_BP,color=Heart_Disease_Risk))
+ggplot(data=data)+
+  geom_point(aes(x=BMI,y=Fasting_Blood_Sugar,color=Heart_Disease_Risk))
+ggplot(data=data)+
+  geom_point(aes(x=Diastolic_BP,y=Systolic_BP,color=Heart_Disease_Risk))
+```
+
+```{r}
+ggplot(data,aes(x=Gender,y=BMI))+
+  geom_boxplot()
+ggplot(data,aes(x=Heart_Disease_Risk ,y=Cholesterol_LDL))+
+  geom_boxplot()
+ggplot(data,aes(x=Family_History,y=Cholesterol_LDL))+
+  geom_boxplot()
+ggplot(data,aes(x=Heart_Disease_Risk,y=Cholesterol_HDL))+
+  geom_boxplot()
+ 
+
+```
