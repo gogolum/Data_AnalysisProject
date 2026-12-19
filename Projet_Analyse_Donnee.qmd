@@ -75,7 +75,7 @@ grid.arrange(g1,g2, ncol=2)
 
 ```
 
-La représentation masculine et féminine est homogène, nous n'avons donc pas de biais sur le sexe. Cependant le niveau sportif des patients n'est pas homogène, les ex débutant étant majoritaire. Il faut donc prendre en compte que les résultats trouvé sur les patients experts seront moins significatif que pour les ex débutants ou bien les intermédiaires.
+L'analyse de ces deux données nous permet d'avoir des conclusions supplémentaires lors de l'analyse de donées. En effet, si le groupe femme ou homme est prépondérant, alors les résultats d'un des deux groupes sera moins significatif.
 
 Penchons nous désormais sur le taux de cholestérol du patient, le "bon" cholestérol HDL (Lipoprotéines de haute densité) ainsi que le "mauvais" cholestérol LDL (Lipoprotéines de basse densité) sont dans la même unité nous pouvons donc les représenter sur le même schéma
 
@@ -88,12 +88,37 @@ ggplot(data_cholesterol,aes(x=variable, y=value))+
 
 ```
 
-Le taux de "bon" cholestérol HDL est bien plus bas que le "mauvais" LDL, on le constate en observant les médianes, respectivement $m_{C_{LDL}} = 139 ~ \mathrm{mg/dL}$ et $m_{C_{HDL}} = 43 ~ \mathrm{mg/dL}$ , il est également important de noter que l'écart interquartile est bien plus important pour le cholestérol LDL, ici $EI_{C_{LDL}} = 152 -129=23 ~ \mathrm{mg/dL} > EI_{C_{HDL}} = 47 - 39 = 8 ~ \mathrm{mg/dL}$
+Le taux de "bon" cholestérol HDL est bien plus bas que le "mauvais" LDL. Ainsi, l'écart interquartile est bien plus important pour le cholestérol LDL, ici $EI_{C_{LDL}} = 152 -129=23 ~ \mathrm{mg/dL} > EI_{C_{HDL}} = 47 - 39 = 8 ~ \mathrm{mg/dL}$
+
+De la même manière nous pouvons représenter la pression artérielle sur un même schéma
 
 ```{r}
 
-summary(data$Cholesterol_LDL)
-summary(data$Cholesterol_HDL)
-
+data_pressure <- melt(data[,c(5,6)], id.vars = NULL)
+ggplot(data_pressure,aes(x=variable, y=value))+
+  geom_boxplot()
 
 ```
+
+On va desormais chercher à représenter la taille et l'age des patients de l'étude selon leur fréquence, il est clair que sur un échantillon aléatoire de personnes, nous ne pouvons pas nous attendre à trouver une répartition uniforme.
+
+```{r}
+g1<-ggplot(data,aes(x=Age))+
+  geom_histogram(bins=15,color="black",fill="white")+
+  ggtitle("Effectifs")+
+  ylab("Frequence")+xlab("Age")
+g2<-ggplot(data,aes(x=Height_cm))+
+  geom_histogram(bins=15,color="black", fill="white")+
+  ggtitle("Effectifs")+
+  ylab("Frequence")+xlab("Taille (cm)")
+grid.arrange(g1,g2,ncol=2)
+```
+
+De plus on rappelle que les médianes de l'age des patients et de leur taille sont respectivement :
+
+```{r}
+median(data$Age)
+median(data$Height_cm)
+```
+
+On retrouve bien le pic des effectifs autours de ces valeurs
